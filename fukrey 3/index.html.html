@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Management System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PDF LIBRARY -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<h1>Attendance Management System</h1>
+
+<!-- LOGIN -->
+<div id="authBox">
+    <h2>Login / Register</h2>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="registerUser()">Register</button>
+    <button onclick="loginUser()">Login</button>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+
+    <button class="logout" onclick="logoutUser()">Logout</button>
+
+    <h2>Add Student</h2>
+    <input id="rollNo" placeholder="Roll Number">
+    <input id="studentName" placeholder="Student Name">
+    <button onclick="addStudent()">Add Student</button>
+
+    <h2>Take Attendance</h2>
+    <input type="date" id="attendanceDate">
+    <div id="studentList"></div>
+    <button onclick="saveAttendance()">Save Attendance</button>
+
+    <h2>Show Attendance (Date-wise)</h2>
+    <input type="date" id="viewDate">
+    <button onclick="showAttendance()">Show</button>
+    <div id="attendanceResult"></div>
+
+    <h2>Weekly Attendance</h2>
+    <input type="week" id="weekInput">
+    <button onclick="compileWeekly()">View Weekly</button>
+    <div id="weeklyResult"></div>
+
+    <!-- MONTHLY FEATURE -->
+    <h2>Monthly Attendance</h2>
+    <input type="month" id="monthInput">
+    <button onclick="generateMonthly()">Generate Monthly</button>
+    <button onclick="downloadPDF()">Download PDF</button>
+    <div id="monthlyResult"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
